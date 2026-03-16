@@ -14,7 +14,7 @@ export interface DecayJob {
 export class DecayWorker {
   private worker: Worker<DecayJob>;
   private queue: Queue<DecayJob>;
-  private connection: Redis;
+  private connection: any;
 
   constructor(connection?: Redis) {
     // Use provided connection or create new one
@@ -244,12 +244,12 @@ export class DecayWorker {
     // Get recent metrics (last 24 hours)
     const keys = await this.connection.keys('metrics:decay:*');
     const recentKeys = keys
-      .filter((k) => k.match(/metrics:decay:\d+$/))
+      .filter((k: string) => k.match(/metrics:decay:\d+$/))
       .sort()
       .slice(-100); // Last 100 entries
 
     const recent = await Promise.all(
-      recentKeys.map(async (key) => {
+      recentKeys.map(async (key: string) => {
         const data = await this.connection.get(key);
         return data ? JSON.parse(data) : null;
       })

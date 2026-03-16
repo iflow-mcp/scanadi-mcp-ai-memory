@@ -11,7 +11,7 @@ export class BatchWorker {
   private consolidationWorker: Worker<ConsolidationJob>;
   private memoryService: MemoryService;
   private clusteringService: ClusteringService;
-  private connection: Redis | null = null;
+  private connection: any = null;
 
   constructor(connection?: Redis) {
     const db = createDatabase(config.MEMORY_DB_URL);

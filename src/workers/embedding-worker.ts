@@ -10,7 +10,7 @@ import { extractTextForEmbedding } from '../utils/text-extraction.js';
 export class EmbeddingWorker {
   private worker: Worker<EmbeddingJob>;
   private embeddingService: EmbeddingService;
-  private connection: Redis | null = null;
+  private connection: any = null;
 
   constructor(connection?: Redis) {
     this.embeddingService = new EmbeddingService();

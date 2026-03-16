@@ -48,7 +48,7 @@ export interface ClusteringJob {
 export type JobData = EmbeddingJob | BatchImportJob | ConsolidationJob | ClusteringJob;
 
 export class QueueService {
-  public readonly connection: Redis;
+  public readonly connection: any;
   private embeddingQueue: Queue<EmbeddingJob>;
   private batchQueue: Queue<BatchImportJob>;
   private consolidationQueue: Queue<ConsolidationJob>;

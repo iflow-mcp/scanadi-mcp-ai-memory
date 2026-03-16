@@ -25,7 +25,7 @@ export interface ClusteringJob {
 export class ClusteringWorker {
   private worker: Worker<ClusteringJob>;
   private clusteringService: ClusteringService;
-  private connection: Redis | null = null;
+  private connection: any = null;
 
   constructor(connection?: Redis, queueService?: QueueService) {
     const db = createDatabase(config.MEMORY_DB_URL);
